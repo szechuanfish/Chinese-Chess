@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinese Chess</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-panel">
+      <div class="board-frame">
+        <div class="board" aria-label="Chinese chess board">
+          <svg class="board-art" viewBox="0 0 800 900" preserveAspectRatio="none" aria-hidden="true">
+            <g class="board-lines">
+              <line x1="1.25" y1="1.25" x2="798.75" y2="1.25"></line>
+              <line x1="0" y1="100" x2="800" y2="100"></line>
+              <line x1="0" y1="200" x2="800" y2="200"></line>
+              <line x1="0" y1="300" x2="800" y2="300"></line>
+              <line x1="0" y1="400" x2="800" y2="400"></line>
+              <line x1="0" y1="500" x2="800" y2="500"></line>
+              <line x1="0" y1="600" x2="800" y2="600"></line>
+              <line x1="0" y1="700" x2="800" y2="700"></line>
+              <line x1="0" y1="800" x2="800" y2="800"></line>
+              <line x1="1.25" y1="898.75" x2="798.75" y2="898.75"></line>
+
+              <line x1="1.25" y1="1.25" x2="1.25" y2="398.75"></line>
+              <line x1="1.25" y1="501.25" x2="1.25" y2="898.75"></line>
+              <line x1="100" y1="0" x2="100" y2="400"></line>
+              <line x1="100" y1="500" x2="100" y2="900"></line>
+              <line x1="200" y1="0" x2="200" y2="400"></line>
+              <line x1="200" y1="500" x2="200" y2="900"></line>
+              <line x1="300" y1="0" x2="300" y2="400"></line>
+              <line x1="300" y1="500" x2="300" y2="900"></line>
+              <line x1="400" y1="0" x2="400" y2="400"></line>
+              <line x1="400" y1="500" x2="400" y2="900"></line>
+              <line x1="500" y1="0" x2="500" y2="400"></line>
+              <line x1="500" y1="500" x2="500" y2="900"></line>
+              <line x1="600" y1="0" x2="600" y2="400"></line>
+              <line x1="600" y1="500" x2="600" y2="900"></line>
+              <line x1="700" y1="0" x2="700" y2="400"></line>
+              <line x1="700" y1="500" x2="700" y2="900"></line>
+              <line x1="798.75" y1="1.25" x2="798.75" y2="398.75"></line>
+              <line x1="798.75" y1="501.25" x2="798.75" y2="898.75"></line>
+
+              <line x1="300" y1="0" x2="500" y2="200"></line>
+              <line x1="500" y1="0" x2="300" y2="200"></line>
+              <line x1="300" y1="700" x2="500" y2="900"></line>
+              <line x1="500" y1="700" x2="300" y2="900"></line>
+            </g>
+
+            <g class="river-text">
+              <text x="200" y="450">&#26970;&#27827;</text>
+              <text x="600" y="450">&#28450;&#30028;</text>
+            </g>
+
+            <g class="marks">
+              <path d="M72 186H86V172 M128 186H114V172 M72 214H86V228 M128 214H114V228"></path>
+              <path d="M672 186H686V172 M728 186H714V172 M672 214H686V228 M728 214H714V228"></path>
+
+              <path d="M28 286H14V272 M28 314H14V328"></path>
+              <path d="M172 286H186V272 M228 286H214V272 M172 314H186V328 M228 314H214V328"></path>
+              <path d="M372 286H386V272 M428 286H414V272 M372 314H386V328 M428 314H414V328"></path>
+              <path d="M572 286H586V272 M628 286H614V272 M572 314H586V328 M628 314H614V328"></path>
+              <path d="M772 286H786V272 M772 314H786V328"></path>
+
+              <path d="M28 586H14V572 M28 614H14V628"></path>
+              <path d="M172 586H186V572 M228 586H214V572 M172 614H186V628 M228 614H214V628"></path>
+              <path d="M372 586H386V572 M428 586H414V572 M372 614H386V628 M428 614H414V628"></path>
+              <path d="M572 586H586V572 M628 586H614V572 M572 614H586V628 M628 614H614V628"></path>
+              <path d="M772 586H786V572 M772 614H786V628"></path>
+
+              <path d="M72 686H86V672 M128 686H114V672 M72 714H86V728 M128 714H114V728"></path>
+              <path d="M672 686H686V672 M728 686H714V672 M672 714H686V728 M728 714H714V728"></path>
+            </g>
+          </svg>
+          <div id="board" class="board-grid"></div>
+          <div id="victory-overlay" class="victory-overlay hidden" aria-live="polite">
+            <div class="victory-banner">
+              <p id="victory-text" class="victory-text">Red Victory</p>
+              <button id="rematch-button" type="button" class="victory-button">Rematch</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="hero sidebar-hero">
+          <p class="eyebrow">Xiangqi</p>
+          <h1>Chinese Chess</h1>
+          <p class="subtitle">
+            Local two-player Chinese chess with move feedback, history, and instant rematch.
+          </p>
+          <div class="controls">
+            <button id="restart-button" type="button">Restart Match</button>
+            <button id="flip-button" type="button">Flip Board</button>
+          </div>
+          <div class="legend">
+            <span><strong>Red</strong> starts</span>
+            <span>Click a piece, then click a highlighted intersection</span>
+          </div>
+        </section>
+        <div class="status-card">
+          <p class="status-label">Match Status</p>
+          <p id="status-text" class="status-text">Red to move</p>
+        </div>
+        <div class="sidebar-card">
+          <p class="sidebar-label">Selected</p>
+          <p id="selection-text" class="sidebar-value">None</p>
+        </div>
+        <div class="sidebar-card moves-card">
+          <div class="moves-header">
+            <p class="sidebar-label">Move History</p>
+            <button id="clear-history-button" type="button" class="ghost-button">Clear</button>
+          </div>
+          <ol id="move-list" class="move-list"></ol>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
